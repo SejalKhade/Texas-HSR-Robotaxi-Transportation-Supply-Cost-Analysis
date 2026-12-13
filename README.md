@@ -1,9 +1,9 @@
 # Texas HSR + Robotaxi: Transportation Supply Cost Analysis
 
-[![CI](https://github.com/SejalKhade/texas-hsr-robotaxi-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/SejalKhade/texas-hsr-robotaxi-analysis/actions)
+[![CI](https://github.com/SejalKhade/Texas-HSR-Robotaxi-Transportation-Supply-Cost-Analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/SejalKhade/Texas-HSR-Robotaxi-Transportation-Supply-Cost-Analysis/actions)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/)
 [![DuckDB](https://img.shields.io/badge/database-DuckDB-f5c842.svg)](https://duckdb.org/)
-[![Tests](https://img.shields.io/badge/tests-29%20passed-brightgreen.svg)](https://github.com/SejalKhade/texas-hsr-robotaxi-analysis/actions)
+[![Tests](https://img.shields.io/badge/tests-29%20passed-brightgreen.svg)](https://github.com/SejalKhade/Texas-HSR-Robotaxi-Transportation-Supply-Cost-Analysis/actions)
 [![Dashboard](https://img.shields.io/badge/dashboard-live-red.svg)](https://texas-hsr-robotaxi-transportation-supply-cost-analysis-ybo8p2r.streamlit.app/)
 
 End-to-end analytics pipeline quantifying the cost, emissions, and demand impact of High-Speed Rail with autonomous robotaxi first/last-mile service across three Texas corridors. Built on 7 government datasets (TxDOT, BTS DB1B, ERCOT, EPA, Census ACS 2024).
@@ -126,8 +126,8 @@ Net CO₂ avoided  = Baseline − New
 ## Setup
 
 ```bash
-git clone https://github.com/SejalKhade/texas-hsr-robotaxi-analysis.git
-cd texas-hsr-robotaxi-analysis
+git clone https://github.com/SejalKhade/Texas-HSR-Robotaxi-Transportation-Supply-Cost-Analysis.git
+cd Texas-HSR-Robotaxi-Transportation-Supply-Cost-Analysis
 cp .env.example .env
 
 make install     # pip install -r requirements.txt
