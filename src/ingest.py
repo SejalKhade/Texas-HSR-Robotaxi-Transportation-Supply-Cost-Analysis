@@ -106,18 +106,33 @@ def load_aadt() -> pd.DataFrame:
 
 def load_bts(sample_rows: int = 500_000) -> pd.DataFrame:
     """
-    Load BTS DB1B Origin-Destination air passenger data.
+    Load BTS DB1B Origin-Destination air passenger data (pipe-delimited, no header).
+    Column positions follow the DB1B Coupon public-use file layout.
+    Searches DATA_RAW for any .asc file (handles BTS subdirectory layout).
     Samples to 500K rows by default to manage memory.
     """
+    from src.config import DATA_RAW
+    col_names = [
+        "itin_id", "carrier", "year_quarter", "quarter", "passengers",
+        "origin", "origin2", "origin_city_mkt_id", "c8", "c9",
+        "carrier2", "c11", "carrier3", "c13", "c14", "fare",
+        "dest", "c17", "dest_city_mkt_id", "c19", "c20",
+    ]
+    # Find .asc file — BTS ships files inside a dated subdirectory
+    candidates = sorted(DATA_RAW.rglob("*.asc"))
+    bts_path = candidates[0] if candidates else FILES["bts"]
+
     try:
         return pd.read_csv(
-            FILES["bts"],
-            sep=",",
+            bts_path,
+            sep="|",
+            header=None,
+            names=col_names,
             nrows=sample_rows,
             low_memory=False,
             on_bad_lines="skip",
         )
-    except Exception:  # noqa: BLE001 — malformed BTS CSV falls back to an empty frame
+    except Exception:  # noqa: BLE001 — malformed BTS file falls back to an empty frame
         return pd.DataFrame(columns=["origin", "dest", "passengers", "fare"])
 
 
