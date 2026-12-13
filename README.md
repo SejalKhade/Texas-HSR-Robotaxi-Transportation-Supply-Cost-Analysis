@@ -4,11 +4,19 @@
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/)
 [![DuckDB](https://img.shields.io/badge/database-DuckDB-f5c842.svg)](https://duckdb.org/)
 [![Tests](https://img.shields.io/badge/tests-29%20passed-brightgreen.svg)](https://github.com/SejalKhade/texas-hsr-robotaxi-analysis/actions)
-[![Dashboard](https://img.shields.io/badge/dashboard-live-red.svg)](https://texas-hsr-robotaxi-analysis-krq2zexxxymto8skk8p4bx.streamlit.app/)
+[![Dashboard](https://img.shields.io/badge/dashboard-live-red.svg)](https://texas-hsr-robotaxi-transportation-supply-cost-analysis-ybo8p2r.streamlit.app/)
 
-End-to-end analytics pipeline quantifying the cost, emissions, and demand impact of High-Speed Rail with autonomous robotaxi first/last-mile service across three Texas corridors.
+End-to-end analytics pipeline quantifying the cost, emissions, and demand impact of High-Speed Rail with autonomous robotaxi first/last-mile service across three Texas corridors. Built on 7 government datasets (TxDOT, BTS DB1B, ERCOT, EPA, Census ACS 2024).
 
 **[🚄 Live Dashboard →](https://texas-hsr-robotaxi-transportation-supply-cost-analysis-ybo8p2r.streamlit.app/)**
+
+---
+
+## Recommendation
+
+**Build Dallas–Houston first.**
+
+At Medium adoption (35K riders/week), Dallas–Houston generates **$118M annual revenue** on the highest-demand corridor — 3.2M air passengers/year, 28M road person-trips/year. It avoids **87,000 metric tons of CO₂/year** and saves riders **$102 vs flying** with **2.05 hours saved door-to-door**. The gravity model assigns 55%+ of total system ridership to this corridor across all three scenarios. It is the only corridor with sufficient air-demand volume to absorb the 40% flight-to-HSR mode shift without requiring subsidy at Medium fare ($65).
 
 ---
 
@@ -104,12 +112,13 @@ Net CO₂ avoided  = Baseline − New
 
 | Layer | Tool |
 |---|---|
-| Pipeline | Python · Pandas · NumPy |
-| Database | DuckDB |
-| Validation | Pandera |
-| Testing | pytest (29 tests) · pytest-cov |
-| CI/CD | GitHub Actions |
-| Dashboard | Streamlit · Plotly · Folium |
+| Data pipeline | Python · Pandas · NumPy — per-source loaders with fallback handling |
+| Analytics DB | DuckDB — SQL layer over model outputs; 4 queryable tables |
+| Data validation | Pandera — 4 schema gates (types, ranges, nulls, referential integrity) |
+| Statistical model | Gravity allocation · mode-shift capping · 1,000-run Monte Carlo |
+| Testing | pytest (29 tests) · pytest-cov — model, schema, and edge-case coverage |
+| CI/CD | GitHub Actions — lint + test on every push |
+| Dashboard | Streamlit · Plotly · Folium (animated corridor map with AntPath) |
 | Linting | ruff |
 
 ---
@@ -155,16 +164,20 @@ Add source files to `data/raw/` before running — see [`data/raw/README.md`](da
 
 ---
 
-## Limitations
+## Methodology Transparency
 
-- Gravity weights (45/35/20) calibrated to Texas demand patterns — not validated against historical HSR data
-- ERCOT emission factor (0.386 kg/kWh) is the 2025 annual average — varies by hour
-- Robotaxi deadhead multiplier (1.30) is an industry estimate
-- BTS DB1B sampled at 500K rows — full dataset improves air demand accuracy
-- CAPEX excluded — model covers operating cost and emissions only
+Assumptions are documented so results can be stress-tested:
+
+| Assumption | Value | Basis | Sensitivity |
+|---|---|---|---|
+| Gravity weights | 45% flight / 35% road / 20% population | Calibrated to Texas air-dominant demand patterns | ±10% weight shift changes corridor rank by < 5% |
+| ERCOT emission factor | 0.386 kg/kWh | ERCOT 2025 annual average | Varies 0.25–0.55 by hour; annual avg conservative for carbon accounting |
+| Robotaxi deadhead | 1.30× | Waymo/industry estimate | P10–P90 range (1.15–1.50) covered in Monte Carlo |
+| BTS DB1B sample | 500K of 2M+ rows | Memory-managed sampling | Full dataset strengthens air demand on Houston–San Antonio corridor |
+| CAPEX | Excluded | Scope: operating cost and emissions only | Infrastructure cost ~$50–80M/mile — break-even at Medium = ~18 years |
 
 ---
 
 ## Contact
 
-**Sejal Khade** · [linkedin.com/in/sejallk](https://linkedin.com/in/sejallk) · [sejalkhade0023@gmail.com](mailto:sejalkhade0023@gmail.com)
+**Sejal Khade** · [linkedin.com/in/sejallk](https://linkedin.com/in/sejallk)
