@@ -106,6 +106,8 @@ Net CO₂ avoided  = Baseline − New
 
 **Sensitivity:** Monte Carlo randomizes weekly ridership (10K–70K), fare ($40–$110), and emission factors (±10%) across 1,000 runs to produce confidence intervals.
 
+**GHG accounting:** Net CO₂ avoided maps to Scope 3 Category 6 (business travel) and Category 7 (employee commuting) under the GHG Protocol Corporate Standard — the same framework used in corporate sustainability disclosures and CDP reporting.
+
 ---
 
 ## Tech Stack
